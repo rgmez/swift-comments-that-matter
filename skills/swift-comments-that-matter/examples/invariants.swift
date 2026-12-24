@@ -59,17 +59,19 @@ actor DownloadManager {
 
 // MARK: - Cache Eviction Assumptions
 
+/// A least-recently-used cache; zero or negative capacity disables storage.
 final class ImageCache {
     private var store: [String: Data] = [:]
     private var lruOrder: [String] = []
     private let capacity: Int
 
     init(capacity: Int) {
-        self.capacity = capacity
+        self.capacity = max(0, capacity)
     }
 
     // 1) NO COMMENT
     func insertNoComment(_ data: Data, for key: String) {
+        guard capacity > 0 else { return }
         if store[key] == nil && store.count >= capacity, let victim = lruOrder.first {
             store.removeValue(forKey: victim)
             lruOrder.removeFirst()
@@ -77,6 +79,14 @@ final class ImageCache {
         store[key] = data
         lruOrder.removeAll { $0 == key }
         lruOrder.append(key)
+    }
+
+    /// Returns cached data and promotes a hit to the most recently used position.
+    func data(for key: String) -> Data? {
+        guard let data = store[key] else { return nil }
+        lruOrder.removeAll { $0 == key }
+        lruOrder.append(key)
+        return data
     }
 
     // 2) BAD COMMENT

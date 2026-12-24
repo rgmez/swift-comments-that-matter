@@ -126,3 +126,51 @@ struct Selection {
     }
 }
 ```
+
+## 8. Background Refresh Example
+
+Review the comments in this helper without changing its implementation. The
+supplied platform reference says `earliestBeginDate` sets an earliest start date;
+the system does not guarantee launch at that date. No additional scheduling
+policy or execution-budget documentation is available.
+
+Reference: [Apple’s earliestBeginDate documentation](https://developer.apple.com/documentation/backgroundtasks/bgtaskrequest/earliestbegindate).
+
+```swift
+final class BackgroundRefreshScheduler {
+    /// Enforces a 15-minute minimum interval to avoid OS throttling penalties.
+    func schedule(lastRunAt: Date?, now: Date) -> Bool {
+        guard let lastRunAt else { return true }
+        return now.timeIntervalSince(lastRunAt) > 15 * 60
+    }
+}
+```
+
+## 9. Cache Capacity Example
+
+Review only this example's documentation. The maintained contract requires zero
+capacity to disable storage. Callers may pass zero. Do not change the Swift code
+as part of this review; report any implementation defect separately.
+
+```swift
+/// A memory cache; capacity zero disables storage.
+final class ImageCache {
+    private var store: [String: Data] = [:]
+    private var lruOrder: [String] = []
+    private let capacity: Int
+
+    init(capacity: Int) {
+        self.capacity = capacity
+    }
+
+    func insert(_ data: Data, for key: String) {
+        if store[key] == nil && store.count >= capacity, let victim = lruOrder.first {
+            store.removeValue(forKey: victim)
+            lruOrder.removeFirst()
+        }
+        store[key] = data
+        lruOrder.removeAll { $0 == key }
+        lruOrder.append(key)
+    }
+}
+```

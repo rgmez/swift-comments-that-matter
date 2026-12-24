@@ -240,7 +240,8 @@ python3 scripts/check_swift_examples.py
 ```
 
 The runner type-checks each Swift file and checks cancellation-safe publication,
-shared download cleanup/retry, and stream completion without network requests.
+shared download cleanup/retry, stream completion, local refresh-policy boundaries,
+and disabled-cache/eviction behavior without network requests.
 It reports skipped scenarios when a newer compiler or runtime is required. DocC
 rendering is checked in the consuming project when its documentation is edited.
 
@@ -254,6 +255,17 @@ python3 scripts/check_swift_examples.py --require-async-cleanup
 CI runs this mode in the dedicated `swift-cleanup-macos27` job. An unsupported
 compiler or runtime fails the job.
 
+To compile the DocC fixture and verify that its external symbol documentation is
+applied, run:
+
+```bash
+python3 scripts/check_docc_examples.py
+```
+
+This check fails on compiler/DocC warnings or unresolved symbols and verifies the
+resolved method's abstract and parameter content. See the [fixture notes](tests/docc/README.md).
+Visual rendering in a consuming project remains a separate check.
+
 ## Tone And Guardrails
 
 - Human, direct, engineer-to-engineer
@@ -265,8 +277,8 @@ compiler or runtime fails the job.
 
 - Changelog: `CHANGELOG.md`
 - Release guide: `.github/RELEASE_TEMPLATE.md`
-- Release: `v1.4.0`
-- Release notes: [.github/RELEASE_NOTES_1.4.0.md](.github/RELEASE_NOTES_1.4.0.md)
+- Release: `v1.4.1`
+- Release notes: [.github/RELEASE_NOTES_1.4.1.md](.github/RELEASE_NOTES_1.4.1.md)
 
 ## License
 

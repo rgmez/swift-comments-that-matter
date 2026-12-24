@@ -7,12 +7,12 @@ Quick navigation for production-style comment rewrites (`no`, `bad`, `good`, `be
   - cancellation-aware publication with a loader that may ignore cancellation
 - `invariants.swift`
   - actor-isolated download deduplication and identity-safe completion cleanup
-  - cache eviction assumptions
+  - disabled storage for nonpositive capacity and access-based cache eviction
 - `api-contracts.swift`
   - public SDK contract guarantees
   - analytics side-effect boundaries
 - `better-comments.swift`
-  - background scheduling constraints
+  - app-local scheduling policy without OS execution guarantees
   - cache policy assumptions
 - `pricing-rounding.swift`
   - currency rounding constraints

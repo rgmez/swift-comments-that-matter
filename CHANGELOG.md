@@ -6,6 +6,18 @@ The format is based on Keep a Changelog.
 
 ## [Unreleased]
 
+## [1.4.1] - 2026-12-24
+
+### Fixed
+- Rejected empty DocC parameter descriptions so an empty expected value cannot produce a false-positive check.
+- Reworded background refresh comments as local app policy without unsupported OS throttling or execution-budget guarantees; preserved the strict interval boundary.
+- Defined nonpositive image-cache capacity as disabled storage and made cache hits update least-recently-used ordering.
+
+### Added
+- Added runtime regressions for disabled caches, access recency, updates at capacity, and local refresh-policy boundaries.
+- Added review-behavior cases based on the package's pre-fix scheduling and cache examples.
+- Added a reproducible DocC symbol-extension check using a small generated-client stand-in and temporary build artifacts.
+
 ## [1.4.0] - 2026-11-14
 
 ### Added

@@ -46,6 +46,8 @@ private struct ExampleContracts {
         await verifyFeedPublication()
         try await verifyDownloads()
         await verifyStreamCompletion()
+        verifyRefreshPolicy()
+        verifyCacheCapacityAndRecency()
         #if compiler(>=6.4) && CAN_RUN_ASYNC_CLEANUP
         if #available(macOS 27.0, *) {
             try await verifyAsyncCleanup()
@@ -146,6 +148,41 @@ private struct ExampleContracts {
         for await value in pair.stream { values.append(value) }
         precondition(values == [1, 2], "Normal completion drains buffered stream values")
         print("PASS: normal AsyncStream completion drains buffered values")
+    }
+
+    private static func verifyRefreshPolicy() {
+        let scheduler = BackgroundRefreshScheduler()
+        let last = Date(timeIntervalSince1970: 0)
+        precondition(scheduler.scheduleBestComment(lastRunAt: nil, now: last))
+        precondition(!scheduler.scheduleBestComment(lastRunAt: last, now: last.addingTimeInterval(899)))
+        precondition(!scheduler.scheduleBestComment(lastRunAt: last, now: last.addingTimeInterval(900)))
+        precondition(scheduler.scheduleBestComment(lastRunAt: last, now: last.addingTimeInterval(901)))
+        print("PASS: local refresh policy preserves the existing strict 15-minute boundary")
+    }
+
+    private static func verifyCacheCapacityAndRecency() {
+        let first = Data("first".utf8)
+        let second = Data("second".utf8)
+        let third = Data("third".utf8)
+        for capacity in [0, -1] {
+            let disabled = ImageCache(capacity: capacity)
+            disabled.insertBestComment(first, for: "a")
+            disabled.insertBestComment(second, for: "b")
+            precondition(disabled.data(for: "a") == nil && disabled.data(for: "b") == nil)
+        }
+
+        let cache = ImageCache(capacity: 2)
+        cache.insertBestComment(first, for: "a")
+        cache.insertBestComment(second, for: "b")
+        precondition(cache.data(for: "a") == first)
+        cache.insertBestComment(third, for: "c")
+        precondition(cache.data(for: "b") == nil, "A lookup must protect the more recently used key")
+        precondition(cache.data(for: "a") == first && cache.data(for: "c") == third)
+
+        cache.insertBestComment(second, for: "a")
+        precondition(cache.data(for: "a") == second && cache.data(for: "c") == third,
+                     "Updating a key at capacity must preserve the other entry")
+        print("PASS: disabled caches store nothing; positive capacity honors access recency and updates")
     }
 
     #if compiler(>=6.4) && CAN_RUN_ASYNC_CLEANUP

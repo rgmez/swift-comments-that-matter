@@ -40,6 +40,9 @@ jobs:
       - name: Validate Swift examples and behavior
         run: python3 scripts/check_swift_examples.py
 
+      - name: Validate DocC symbol documentation
+        run: python3 scripts/check_docc_examples.py
+
   swift-cleanup-macos27:
     runs-on: xcode-27
     timeout-minutes: 10

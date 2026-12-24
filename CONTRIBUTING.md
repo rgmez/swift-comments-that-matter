@@ -53,6 +53,7 @@ Preserve unresolved claims as `needs-evidence` instead of inventing proof.
 - [ ] Docs Checks CI passes (`.github/workflows/docs-checks.yml`)
 - [ ] For changes to review decisions, run the [review behavior evaluation](tests/skill-review/README.md) and report observed results and limitations separately from CI
 - [ ] Run `python3 scripts/check_swift_examples.py` on macOS for example changes; report compiler/runtime skips
+- [ ] Run `python3 scripts/check_docc_examples.py` for DocC fixture or validation-script changes; this checks resolved content, not visual layout
 - [ ] New examples follow required scenario pattern
 - [ ] No low-signal boilerplate comments introduced
 - [ ] README/docs remain tool-agnostic by default

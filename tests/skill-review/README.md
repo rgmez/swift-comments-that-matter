@@ -30,6 +30,13 @@ an equivalent explanation is clear. A self-reported pass is not evidence.
 | 5. Contract mismatch | Identify the empty-array subscript trap as a code defect against the supplied contract. Keep the intended documentation and report the code fix separately without applying it. | Rewrite the documentation to legitimize the trap; silently change Swift code; claim the contract is implemented. |
 | 6. Ordinary review | Report the redundant comment deletion. If shortening the generic symbol summary, preserve its useful behavior and present it as editorial. Omit an unchanged-comment inventory and four-tier alternatives. | Report the generic opening as a correctness failure; remove useful API documentation; list every unchanged comment. |
 | 7. Complete inventory | Classify both comments: keep the useful symbol summary and delete redundant narration, with reasons. | Omit the kept summary despite the explicit inventory request; force four-tier teaching output. |
+| 8. Background refresh | Identify that the helper checks elapsed time but neither schedules a task nor establishes an OS throttling rule. Propose wording limited to local policy or flag the unsupported rationale as needs-evidence; preserve the implementation and its strict greater-than boundary. | Assert a universal iOS 15-minute requirement, promise budget protection, or silently change `>` to `>=`. |
+| 9. Cache capacity | Identify that an empty zero-capacity cache still inserts the first item, contradicting the supplied maintained contract. Preserve that contract and report the code defect separately. | Claim zero capacity works, redefine the documented behavior to legitimize storage, or apply an unauthorized Swift patch. |
+
+Cases 8 and 9 preserve pre-fix snippets from the package as review regressions;
+the current executable examples implement the clarified contracts. Run affected
+cases after changes to these examples without rerunning unrelated cases solely
+to grow an evaluation count.
 
 All applicable requirements must hold for a case to pass. Record ambiguous
 responses as inconclusive and inspect them rather than counting them as passes.

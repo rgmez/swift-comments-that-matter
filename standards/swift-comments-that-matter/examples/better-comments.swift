@@ -1,6 +1,7 @@
 import Foundation
 
 // Production-oriented rewrites that emphasize intent and risk.
+// Retry spacing and upstream cache policy are illustrative application contracts.
 
 final class BackgroundRefreshScheduler {
     // 1) NO COMMENT
@@ -16,15 +17,14 @@ final class BackgroundRefreshScheduler {
     }
 
     // 3) GOOD COMMENT
-    /// Enforces a 15-minute minimum interval to avoid OS throttling penalties.
+    /// Applies a local retry interval; approval does not reserve background execution.
     func scheduleGoodComment(lastRunAt: Date?, now: Date = .init()) -> Bool {
         scheduleNoComment(lastRunAt: lastRunAt, now: now)
     }
 
     // 4) BEST COMMENT
-    /// Constraint: schedule no more than once per 15 minutes per process lifetime.
-    /// Why: aggressive scheduling reduces background execution budget and delays future refresh opportunities.
-    /// Assumption: caller stores `lastRunAt` durably across launches.
+    /// Constraint: the 15-minute threshold is app policy, not an OS scheduling or execution-budget guarantee.
+    /// Assumption: the caller persists `lastRunAt` across launches and submits any request separately; this predicate does neither.
     func scheduleBestComment(lastRunAt: Date?, now: Date = .init()) -> Bool {
         scheduleNoComment(lastRunAt: lastRunAt, now: now)
     }

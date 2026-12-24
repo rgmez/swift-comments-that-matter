@@ -63,6 +63,7 @@ def main() -> int:
         run([
             *common, *runtime_flags, "-parse-as-library",
             str(examples / "concurrency.swift"),
+            str(examples / "better-comments.swift"),
             str(examples / "invariants.swift"),
             *runtime_sources,
             str(root / "tests/example-contracts.swift"),
